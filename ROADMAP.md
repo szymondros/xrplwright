@@ -36,10 +36,12 @@ Before 0.3.0 (maintenance, no new version needed):
 
 0.3.0 (Xaman):
 
-- [ ] Spike: read the `xumm` browser SDK and confirm the Xaman API can be
-      intercepted (sign-in, payload create, payload status / websocket)
+- [x] Spike: read the `xumm` browser SDK and confirm the Xaman API can be
+      intercepted (sign-in, payload create, payload status / websocket):
+      yes, see [docs/design/xaman.md](docs/design/xaman.md)
 - [ ] Driver, tests against the real SDK, an `examples/` dapp, `docs/wallets/xaman.md`
 - [ ] Remove `wallet.wallet`; migration note in `CHANGELOG.md`
+- [ ] Peer dependency `@playwright/test >= 1.48` (`routeWebSocket`)
 
 ## How a feature lands
 
