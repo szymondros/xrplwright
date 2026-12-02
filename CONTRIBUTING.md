@@ -61,9 +61,9 @@ changelog easy to write. A release is a tag on `main`.
    `testnet` job is wanted too; if Testnet is down, decide whether to wait.
 3. Tag `main` and push the tag: `git switch main && git pull && git tag vX.Y.Z && git push origin vX.Y.Z`.
    The `release` workflow publishes both packages to npm with provenance.
-4. On npmjs.com, approve the staged version of each package (both packages
-   use staged publishing), then check `npm view xrplwright version` and
-   `npm view create-xrplwright version`.
+4. Check `npm view xrplwright version` and `npm view create-xrplwright version`.
+   A publish normally goes live at once (0.3.0 did). If npm stages a version
+   instead (0.2.0 was staged after failed attempts), approve it on npmjs.com.
 
 The workflow publishes each package on its own and skips a version that is
 already on npm or staged, so after a failure, fix the cause and re-run the
