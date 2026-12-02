@@ -13,10 +13,10 @@ removed API keeps working for one minor version as `@deprecated`, and
 | 0.1.0 | First release | Crossmark wallet, ledger helpers, CLI, `npm init xrplwright` | released |
 | 0.2.0 (2026-11-26) | Second wallet | Wallet registry (the `wallet` fixture's type follows `walletKind`), `wallet.account` (`wallet.wallet` deprecated), **GemWallet**, docs split into pages | released |
 | 0.3.0 (2026-12-02) | Xaman | Xaman for dapps using the browser `xumm` SDK (sign-in, payloads), by intercepting the Xaman API. Payloads created by a dapp's backend are out of scope. Removes the deprecated `wallet.wallet` | released |
-| 0.4.0 | Ledger | Ledger hardware wallet through an emulated WebHID device speaking the XRP app's APDUs | planned |
+| 0.4.0 | Ledger | Ledger hardware wallet through an emulated WebHID device speaking the XRP app's APDUs (both `hw-app-xrp` and the Device Management Kit) | in progress |
 | 0.5.0 | WalletConnect | A real WalletConnect wallet client in Node answering the dapp's session | planned |
 | later | Ledger tooling | Local `rippled` in standalone mode (no faucet, fast, deterministic, immune to Testnet outages), helpers for tokens, AMM, NFTs, MPTs, escrow; `expect` matchers for transactions | ideas |
-| later | Xaman server mode | A mock Xaman API for dapp backends using `xumm-sdk`, whose endpoint can be pointed at it in a test environment (`setEndpoint`) | ideas |
+| later | Xaman server mode | A mock Xaman API for dapp backends using `xumm-sdk`, whose endpoint can be pointed at it in a test environment (`setEndpoint`). Would cover sign-in flows like Soil's, where the backend creates the payload; needs the backend to make its Xaman endpoint configurable and reach the mock | ideas |
 | later | More wallets | Seen in real dapps' pickers: MetaMask (XRPL Snap), D'CENT, Bitget Wallet, Joey | ideas |
 | later | Tooling | `npm init xrplwright` asks which wallet the dapp uses; tests pass on Node 24 (Playwright's loader fails on `xrpl` there) | ideas |
 | later | App flows | Small optional helpers: TOTP codes for 2FA, an email `inbox` with adapters (Mailpit, Mailosaur, ...) | ideas |
@@ -43,6 +43,14 @@ Before 0.3.0 (maintenance, no new version needed):
 - [x] Driver, tests against the real SDK, an `examples/` dapp, `docs/wallets/xaman.md`
 - [x] Remove `wallet.wallet`; migration note in `CHANGELOG.md`
 - [x] Peer dependency `@playwright/test >= 1.48` (`routeWebSocket`)
+
+0.4.0 (Ledger):
+
+- [x] Spike: emulate a Ledger device with the XRP app behind a fake `navigator.hid`,
+      for both Ledger stacks: yes, see [docs/design/ledger.md](docs/design/ledger.md)
+- [ ] Decide how accounts map to derivation paths (mnemonic vs. index 0 = the account)
+- [ ] Driver, tests against both real stacks, an `examples/` dapp, `docs/wallets/ledger.md`
+- [ ] Check it on Soil's Ledger option (USB)
 
 ## How a feature lands
 
