@@ -57,5 +57,19 @@ changelog easy to write. A release is a tag on `main`.
    `xrplwright` dependency of `create-xrplwright`), move "Unreleased" in
    `CHANGELOG.md` under it, update `ROADMAP.md`, run
    `npm run readme -w xrplwright` (pins the npm README's links to the new tag), commit.
-2. Tag and push: `git tag v0.2.0 && git push --tags`. The `release` workflow
-   publishes both packages to npm with provenance.
+2. Open a pull request with that commit and merge it once CI is green. A green
+   `testnet` job is wanted too; if Testnet is down, decide whether to wait.
+3. Tag `main` and push the tag: `git switch main && git pull && git tag vX.Y.Z && git push origin vX.Y.Z`.
+   The `release` workflow publishes both packages to npm with provenance.
+4. On npmjs.com, approve the staged version of each package (both packages
+   use staged publishing), then check `npm view xrplwright version` and
+   `npm view create-xrplwright version`.
+
+The workflow publishes each package on its own and skips a version that is
+already on npm or staged, so after a failure, fix the cause and re-run the
+workflow: it publishes only what is missing.
+
+One-time npm setup, per package: Settings → Trusted Publisher → GitHub
+Actions, user `szymondros`, repository `xrplwright`, workflow `release.yml`,
+no environment, and **Allow npm publish** checked (without it npm answers
+`403 OIDC permission denied`).

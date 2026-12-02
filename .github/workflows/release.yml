@@ -32,6 +32,26 @@ jobs:
             V=$(node -p "require('./packages/$p/package.json').version")
             [ "$V" = "$TAG" ] || { echo "$p is $V, tag is $TAG"; exit 1; }
           done
-      # The library first: create-xrplwright depends on it.
-      - run: npm publish -w xrplwright --access public
-      - run: npm publish -w create-xrplwright --access public
+      # Each package on its own: a failure of one does not stop the other, and a
+      # version already on npm (published or staged) is skipped, so a re-run
+      # only publishes what is missing. The library first: create-xrplwright
+      # depends on it. Staged versions still need approval on npmjs.com.
+      - name: Publish
+        run: |
+          failed=0
+          for p in xrplwright create-xrplwright; do
+            V=$(node -p "require('./packages/$p/package.json').version")
+            if npm view "$p@$V" version >/dev/null 2>&1; then
+              echo "::notice::$p@$V is already on npm, skipped"
+              continue
+            fi
+            if npm publish -w "$p" --access public 2>&1 | tee "publish-$p.log"; [ "${PIPESTATUS[0]}" -eq 0 ]; then
+              echo "::notice::$p@$V published (approve it on npmjs.com if it is staged)"
+            elif grep -q 'previously staged version' "publish-$p.log"; then
+              echo "::notice::$p@$V is already staged on npm, skipped: approve it on npmjs.com"
+            else
+              echo "::error::$p@$V was not published"
+              failed=1
+            fi
+          done
+          exit $failed
