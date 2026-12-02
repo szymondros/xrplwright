@@ -4,6 +4,30 @@ All notable changes to `xrplwright` and `create-xrplwright`. The project follows
 [semantic versioning](https://semver.org); while it is `0.x`, minor versions may
 change the API.
 
+## Unreleased (0.3.0)
+
+### Added
+
+- **Xaman**: dapps using the browser `xumm` SDK (1.8.1) sign in
+  (`authorize()`, remembered sessions) and get payloads signed: transactions
+  (submitted unless `options.submit` is false) and `SignIn`, signed so that
+  `verify-xrpl-signature` accepts it. `walletTest('xaman')`,
+  `wallet.payloadResult(uuid)`. See `docs/wallets/xaman.md`. Payloads created
+  by a dapp's backend are not covered.
+
+### Removed
+
+- `wallet.wallet` (deprecated in 0.2.0): use `wallet.account`.
+
+### Changed
+
+- Peer dependency `@playwright/test >= 1.48` (was `>= 1.40`), for WebSocket routing.
+
+### Migration
+
+- Replace `wallet.wallet` with `wallet.account`.
+- Use Playwright 1.48 or newer.
+
 ## 0.2.0 (2026-11-26)
 
 ### Added

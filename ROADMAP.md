@@ -12,10 +12,11 @@ removed API keeps working for one minor version as `@deprecated`, and
 | --- | --- | --- | --- |
 | 0.1.0 | First release | Crossmark wallet, ledger helpers, CLI, `npm init xrplwright` | released |
 | 0.2.0 (2026-11-26) | Second wallet | Wallet registry (the `wallet` fixture's type follows `walletKind`), `wallet.account` (`wallet.wallet` deprecated), **GemWallet**, docs split into pages | released |
-| 0.3.0 | Xaman | Xaman for dapps using the browser `xumm` SDK (sign-in, payloads), by intercepting the Xaman API. Payloads created by a dapp's backend are out of scope. Removes the deprecated `wallet.wallet` | planned |
+| 0.3.0 | Xaman | Xaman for dapps using the browser `xumm` SDK (sign-in, payloads), by intercepting the Xaman API. Payloads created by a dapp's backend are out of scope. Removes the deprecated `wallet.wallet` | in progress |
 | 0.4.0 | Ledger | Ledger hardware wallet through an emulated WebHID device speaking the XRP app's APDUs | planned |
 | 0.5.0 | WalletConnect | A real WalletConnect wallet client in Node answering the dapp's session | planned |
 | later | Ledger tooling | Local `rippled` in standalone mode (no faucet, fast, deterministic, immune to Testnet outages), helpers for tokens, AMM, NFTs, MPTs, escrow; `expect` matchers for transactions | ideas |
+| later | Xaman server mode | A mock Xaman API for dapp backends using `xumm-sdk`, whose endpoint can be pointed at it in a test environment (`setEndpoint`) | ideas |
 | later | More wallets | Seen in real dapps' pickers: MetaMask (XRPL Snap), D'CENT, Bitget Wallet, Joey | ideas |
 | later | Tooling | `npm init xrplwright` asks which wallet the dapp uses; tests pass on Node 24 (Playwright's loader fails on `xrpl` there) | ideas |
 | later | App flows | Small optional helpers: TOTP codes for 2FA, an email `inbox` with adapters (Mailpit, Mailosaur, ...) | ideas |
@@ -36,10 +37,12 @@ Before 0.3.0 (maintenance, no new version needed):
 
 0.3.0 (Xaman):
 
-- [ ] Spike: read the `xumm` browser SDK and confirm the Xaman API can be
-      intercepted (sign-in, payload create, payload status / websocket)
-- [ ] Driver, tests against the real SDK, an `examples/` dapp, `docs/wallets/xaman.md`
-- [ ] Remove `wallet.wallet`; migration note in `CHANGELOG.md`
+- [x] Spike: read the `xumm` browser SDK and confirm the Xaman API can be
+      intercepted (sign-in, payload create, payload status / websocket):
+      yes, see [docs/design/xaman.md](docs/design/xaman.md)
+- [x] Driver, tests against the real SDK, an `examples/` dapp, `docs/wallets/xaman.md`
+- [x] Remove `wallet.wallet`; migration note in `CHANGELOG.md`
+- [x] Peer dependency `@playwright/test >= 1.48` (`routeWebSocket`)
 
 ## How a feature lands
 

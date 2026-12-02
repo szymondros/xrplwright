@@ -18,19 +18,19 @@ Set options in `playwright.config.ts` (`use`), per file or group
 config with `defineConfig<XrplOptions>`.
 
 `walletTest(kind)` returns a `test` whose `wallet` is that kind's driver
-(`walletTest('gemwallet')` → `GemWallet`). Kinds: `'crossmark'`, `'gemwallet'`.
+(`walletTest('gemwallet')` → `GemWallet`). Kinds: `'crossmark'`, `'gemwallet'`, `'xaman'`.
 
 ## `wallet`
 
 Every wallet driver has these members. What each wallet answers is on its
-page: [Crossmark](wallets/crossmark.md), [GemWallet](wallets/gemwallet.md).
+page: [Crossmark](wallets/crossmark.md), [GemWallet](wallets/gemwallet.md), [Xaman](wallets/xaman.md)
+(which adds `payloadResult(uuid)`).
 
 | Member | Description |
 | --- | --- |
-| `name` | The kind: `'crossmark'`, `'gemwallet'` |
+| `name` | The kind: `'crossmark'`, `'gemwallet'`, `'xaman'` |
 | `address` | Classic address (`r...`) |
 | `account` | The underlying `xrpl.Wallet` (keys) |
-| `wallet` | Deprecated alias of `account`, removed in 0.3.0 |
 | `requests` | Every request received: `{ command, data }`, as the wallet's protocol names them |
 | `rejectNext(count = 1)` / `approveNext(count = 1)` | Queue decisions for the next prompts |
 | `waitForRequest(predicate?, timeout = 30000)` | The first request (past or future) that matches |
@@ -60,7 +60,7 @@ ledger of your own; the fixture uses the defaults.
 - `walletFromSecret(secret)`: an `xrpl.Wallet` from a seed, hex private key or secret numbers
 - `engineResult(txResponse)`: the result code of a validated transaction (`tesSUCCESS`, ...)
 - `loadDotenv(dir)`: load `.env` into `process.env` in a Playwright config
-- `CrossmarkWallet`, `GemWallet`, `createWallet(kind, options)`, `WALLETS`: the drivers, to use without the fixtures
+- `CrossmarkWallet`, `GemWallet`, `XamanWallet`, `createWallet(kind, options)`, `WALLETS`: the drivers, to use without the fixtures
 - `BaseWallet` and the `WalletDriver` type: for [new wallets](adding-a-wallet.md)
 
 ## CLI

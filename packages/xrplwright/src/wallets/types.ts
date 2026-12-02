@@ -11,7 +11,7 @@ export interface WalletRequest {
 
 /**
  * A wallet a dapp under test can talk to. Each implementation speaks one
- * wallet's page protocol (Crossmark, GemWallet, ...) and signs with a real
+ * wallet's protocol (Crossmark, GemWallet, Xaman, ...) and signs with a real
  * key, so backends verify its signatures like the real wallet's.
  */
 export interface WalletDriver<Req extends WalletRequest = WalletRequest> {
@@ -19,8 +19,6 @@ export interface WalletDriver<Req extends WalletRequest = WalletRequest> {
   readonly name: string;
   /** The account's keys (an xrpl.js `Wallet`). */
   readonly account: Wallet;
-  /** @deprecated Renamed to `account`; `wallet` will be removed in 0.3.0. */
-  readonly wallet: Wallet;
   readonly address: string;
   /** Every request received, in order. */
   readonly requests: Req[];

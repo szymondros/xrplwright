@@ -65,7 +65,8 @@ wallet.approveNext(); wallet.rejectNext();   // approve the first prompt, reject
 ```
 
 Only prompts count: what the real wallet shows a popup for (signatures,
-transactions; with GemWallet also sharing the address). Silent requests such as
+transactions; with GemWallet also sharing the address; with Xaman the sign-in
+and each payload). Silent requests such as
 Crossmark's session handshake never consume a queued decision. Each
 [wallet's page](wallets/README.md) lists which requests are prompts.
 

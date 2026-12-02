@@ -43,7 +43,37 @@ const wallets = {
       }
     },
   },
+  // xumm browser SDK: window.Xumm. Sign in, then everything is a payload the user signs in Xaman.
+  xaman: {
+    name: 'Xaman',
+    xumm: null,
+    async connect() {
+      this.xumm ??= new window.Xumm(XAMAN_API_KEY);
+      const state = await this.xumm.authorize(); // resolves with an Error when the user declines
+      if (!state || state instanceof Error) return { error: 'Connection rejected' };
+      const address = await this.xumm.user.account;
+      const signIn = await this.sign({ TransactionType: 'SignIn', Memos: [{ Memo: { MemoData: toHex(challengeFor(address)) } }] });
+      if (!signIn.meta.signed) return { error: 'Signature rejected' };
+      return { address };
+    },
+    async pay(tx) {
+      const payload = await this.sign(tx);
+      if (!payload.meta.signed) return { rejected: true };
+      return payload.response.dispatched_result === 'tesSUCCESS' ? { hash: payload.response.txid } : { error: 'Payment failed' };
+    },
+    /** Create a payload, wait until the user signs or rejects it, return its final state. */
+    async sign(txjson) {
+      const { created, resolved } = await this.xumm.payload.createAndSubscribe(txjson, (event) =>
+        'signed' in event.data ? event.data : undefined,
+      );
+      await resolved;
+      return this.xumm.payload.get(created.uuid);
+    },
+  },
 };
+
+// Your app's API key from apps.xaman.dev. Any UUID works under xrplwright.
+const XAMAN_API_KEY = '6b9e2b9e-0c6e-4a4e-9d3e-2f0a1c5e7d11';
 
 // A challenge the user signs to prove they own the account (a backend would verify it).
 const challengeFor = (address) => `Sign in to Demo dapp: ${address}`;

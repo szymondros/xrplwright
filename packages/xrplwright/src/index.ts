@@ -15,6 +15,8 @@ export { CrossmarkWallet } from './wallets/crossmark/CrossmarkWallet.js';
 export type { CrossmarkRequest, CrossmarkResponseData } from './wallets/crossmark/protocol.js';
 export { GemWallet } from './wallets/gemwallet/GemWallet.js';
 export type { GemWalletCommand, GemWalletRequest, GemWalletResponse } from './wallets/gemwallet/protocol.js';
+export { XamanWallet } from './wallets/xaman/XamanWallet.js';
+export type { XamanCommand, XamanRequest, XamanPayloadResult } from './wallets/xaman/protocol.js';
 export { walletFromSecret } from './wallets/secret.js';
 
 // Config helpers

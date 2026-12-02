@@ -11,6 +11,8 @@
     "testing",
     "crossmark",
     "gemwallet",
+    "xaman",
+    "xumm",
     "wallet",
     "dapp",
     "web3"
@@ -61,7 +63,7 @@
     "prepack": "npm run readme && npm run build"
   },
   "peerDependencies": {
-    "@playwright/test": ">=1.40"
+    "@playwright/test": ">=1.48"
   },
   "dependencies": {
     "@noble/curves": "2.4.0",
@@ -73,6 +75,8 @@
     "@gemwallet/api": "^3.8.0",
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.6",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "verify-xrpl-signature": "^9.2.0",
+    "xumm": "^1.8.1"
   }
 }
