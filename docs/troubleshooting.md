@@ -17,8 +17,8 @@ every step, before-and-after screenshots, network and console.
 
 ## Limitations
 
-- Crossmark, GemWallet and Xaman (browser SDK) for now. Ledger and
-  WalletConnect are planned, see the [roadmap](../ROADMAP.md). Xaman payloads
+- Crossmark, GemWallet, Xaman (browser SDK) and Ledger (USB) for now.
+  WalletConnect is planned, see the [roadmap](../ROADMAP.md). Xaman payloads
   created by a dapp's backend are not covered.
 - The wallet's own UI is not tested.
 - No 2FA (TOTP) helper yet.

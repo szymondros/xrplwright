@@ -1,7 +1,8 @@
 # Wallets
 
 xrplwright stands in for a wallet by speaking its protocol: an extension's
-page messages (Crossmark, GemWallet), or a phone wallet's web API (Xaman).
+page messages (Crossmark, GemWallet), a phone wallet's web API (Xaman), or a
+hardware wallet's USB protocol (Ledger).
 The dapp keeps the wallet's real SDK and cannot tell the difference.
 
 | Wallet | `walletKind` | The dapp uses | Page |
@@ -9,8 +10,9 @@ The dapp keeps the wallet's real SDK and cannot tell the difference.
 | Crossmark | `'crossmark'` (default) | `@crossmarkio/sdk` | [crossmark.md](crossmark.md) |
 | GemWallet | `'gemwallet'` | `@gemwallet/api` | [gemwallet.md](gemwallet.md) |
 | Xaman | `'xaman'` | `xumm` (browser SDK) | [xaman.md](xaman.md) |
+| Ledger (USB) | `'ledger'` | `@ledgerhq/hw-app-xrp` or `@ledgerhq/device-signer-kit-xrp` | [ledger.md](ledger.md) |
 
-Planned: Ledger, WalletConnect ([roadmap](../../ROADMAP.md)).
+Planned: WalletConnect ([roadmap](../../ROADMAP.md)).
 
 ## Choosing the wallet
 

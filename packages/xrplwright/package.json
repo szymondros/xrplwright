@@ -12,6 +12,7 @@
     "crossmark",
     "gemwallet",
     "xaman",
+    "ledger",
     "xumm",
     "wallet",
     "dapp",
@@ -73,8 +74,15 @@
   "devDependencies": {
     "@crossmarkio/sdk": "0.4.0",
     "@gemwallet/api": "^3.8.0",
+    "@ledgerhq/device-management-kit": "^1.11.0",
+    "@ledgerhq/device-signer-kit-xrp": "^0.2.0",
+    "@ledgerhq/device-transport-kit-web-hid": "^1.2.4",
+    "@ledgerhq/hw-app-xrp": "^6.39.0",
+    "@ledgerhq/hw-transport-webhid": "^6.36.0",
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.6",
+    "buffer": "^6.0.3",
+    "esbuild": "^0.25.12",
     "typescript": "7.0.2",
     "verify-xrpl-signature": "^9.2.0",
     "xumm": "^1.8.1"

@@ -48,9 +48,11 @@ Before 0.3.0 (maintenance, no new version needed):
 
 - [x] Spike: emulate a Ledger device with the XRP app behind a fake `navigator.hid`,
       for both Ledger stacks: yes, see [docs/design/ledger.md](docs/design/ledger.md)
-- [ ] Decide how accounts map to derivation paths (mnemonic vs. index 0 = the account)
-- [ ] Driver, tests against both real stacks, an `examples/` dapp, `docs/wallets/ledger.md`
-- [ ] Check it on Soil's Ledger option (USB)
+- [x] Decide how accounts map to derivation paths: index 0 = the account, other
+      indexes derived; with a recovery phrase, derived like a real Ledger
+- [x] Driver, tests against both real stacks, `docs/wallets/ledger.md` (no `examples/` dapp:
+      Ledger ships no browser build; Soil is the real-app check)
+- [x] Check it on Soil's Ledger option (USB): sign-in, refusal, account list
 
 ## How a feature lands
 

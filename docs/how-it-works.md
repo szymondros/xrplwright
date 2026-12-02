@@ -7,7 +7,8 @@ SDK, unchanged, and cannot tell the difference.
 
 Xaman, a phone wallet, has no page protocol: its SDK calls Xaman's web API.
 There xrplwright answers those requests through Playwright's routing instead
-of an in-page script; the rest is the same.
+of an in-page script. For a Ledger, the page gets a fake USB device in
+`navigator.hid` whose APDUs an emulated XRP app answers. The rest is the same.
 
 ```
  dapp code ── wallet SDK ── window.postMessage ────────┐

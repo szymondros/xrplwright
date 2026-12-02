@@ -24,3 +24,10 @@ for (const algorithm of [SECP256K1, ED25519]) {
 test('walletFromSecret rejects what it cannot read', () => {
   expect(() => walletFromSecret('rKn6qfBjvHb6yf9vwf6ikEJYW4jpekZRBG')).toThrow(/Unrecognized wallet secret/);
 });
+
+test('walletFromSecret reads a BIP39 mnemonic as its first XRPL account (44\'/144\'/0\'/0/0)', () => {
+  const vector = 'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about';
+  expect(walletFromSecret(vector).classicAddress).toBe('rHsMGQEkVNJmpGWs8XUBoTBiAAbwxZN5v3');
+  expect(walletFromSecret(`  ${vector.replace(/ /g, '\n')}  `).classicAddress).toBe('rHsMGQEkVNJmpGWs8XUBoTBiAAbwxZN5v3');
+  expect(() => walletFromSecret(vector.replace('about', 'abandon'))).toThrow(/Invalid BIP39 mnemonic/);
+});

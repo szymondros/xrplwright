@@ -42,10 +42,12 @@ user, with everything the user has.
 | Family seed | `s...` | `xrplwright new-wallet`, most wallets' export or import |
 | Hex private key | `00` + 64 hex or 64 hex (secp256k1), `ED` + 64 hex (ed25519) | e.g. Crossmark: account details → private key |
 | Secret numbers | 8 groups of 6 digits | Xaman |
+| Recovery phrase (BIP39) | 12 to 24 words | a Ledger, most wallets' backup; the account at `44'/144'/0'/0/0` |
 
 Check which account a secret belongs to with `npx xrplwright address <secret>`.
-A hardware wallet (e.g. Ledger) never reveals its key, so its accounts cannot
-be used.
+A real hardware wallet never reveals its key, so an account that lives only
+on your Ledger cannot be used; the [Ledger](wallets/ledger.md) wallet signs
+with the test's secret instead, or with a test recovery phrase.
 
 > Crossmark 0.2.19 cannot sign with accounts imported from a seed
 > ([crossmarkio/crosskit#1](https://github.com/crossmarkio/crosskit/issues/1)).

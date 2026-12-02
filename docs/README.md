@@ -7,7 +7,7 @@ Start with **Getting started**, then **Writing tests**. The rest is reference.
 | [How it works](how-it-works.md) | What runs in the browser and what in your test |
 | [Getting started](getting-started.md) | Playwright in five minutes, setup, running tests |
 | [Writing tests](writing-tests.md) | Scenarios, user decisions, asserting on requests, page objects, tips |
-| [Wallets](wallets/README.md) | [Crossmark](wallets/crossmark.md), [GemWallet](wallets/gemwallet.md), [Xaman](wallets/xaman.md): what each answers |
+| [Wallets](wallets/README.md) | [Crossmark](wallets/crossmark.md), [GemWallet](wallets/gemwallet.md), [Xaman](wallets/xaman.md), [Ledger](wallets/ledger.md): what each answers |
 | [Test accounts](test-accounts.md) | Onboarded users (email, KYC), secrets, keeping accounts funded |
 | [API reference](api.md) | Fixtures, options, `wallet`, `ledger`, other exports, CLI |
 | [CI](ci.md) | Scheduled runs on GitLab and GitHub |

@@ -4,6 +4,22 @@ All notable changes to `xrplwright` and `create-xrplwright`. The project follows
 [semantic versioning](https://semver.org); while it is `0.x`, minor versions may
 change the API.
 
+## Unreleased (0.4.0)
+
+### Added
+
+- **Ledger** (USB): dapps using `@ledgerhq/hw-transport-webhid` + `@ledgerhq/hw-app-xrp`
+  or the Device Management Kit + `@ledgerhq/device-signer-kit-xrp` get an
+  emulated Ledger with the XRP app in `navigator.hid`: addresses, signatures
+  (long transactions in chunks), refusals (0x6985), and device states
+  (`locked`, `appOpen` with the app-opening flow, `model`). Index 0 is the
+  test's account; other indexes are derived, exactly like a Ledger when the
+  secret is a recovery phrase. `walletTest('ledger')`, `wallet.accountAt(index)`.
+  See `docs/wallets/ledger.md`.
+- BIP39 recovery phrases as secrets (`walletSeed`, `walletFromSecret`):
+  the account at `44'/144'/0'/0/0`. `walletFromMnemonic(mnemonic, path)`, `ledgerPath(index)`.
+- `DEBUG=xrplwright:ledger` logs the Ledger's APDUs.
+
 ## 0.3.0 (2026-12-02)
 
 ### Added

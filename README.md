@@ -11,15 +11,16 @@ key and submits to a real network (XRPL Testnet by default).
 | Crossmark | `@crossmarkio/sdk` | [docs](docs/wallets/crossmark.md) |
 | GemWallet | `@gemwallet/api` | [docs](docs/wallets/gemwallet.md) |
 | Xaman | `xumm` (browser SDK) | [docs](docs/wallets/xaman.md) |
+| Ledger (USB) | `hw-app-xrp` or the Device Management Kit | [docs](docs/wallets/ledger.md) |
 
-Ledger and WalletConnect are next: see the [roadmap](ROADMAP.md).
+WalletConnect is next: see the [roadmap](ROADMAP.md).
 
 - **Real signatures**: login challenges and transactions verify like the real wallet's
 - **Real transactions**: autofilled, signed, submitted and awaited until validated
 - **Approve or reject** each wallet prompt from the test
 - **Request log**: assert on exactly what the dapp asked the wallet to sign
 - **Accounts**: a fresh one per test (optionally funded from the faucet), or
-  your own from a seed, a hex private key or secret numbers
+  your own from a seed, a hex private key, secret numbers or a recovery phrase
 - **Ledger helpers**: fund accounts, read XRP and token balances, open trust
   lines, submit transactions
 - **Headless**: runs in CI with nothing but Playwright and Chromium
@@ -37,7 +38,7 @@ Details in [Getting started](docs/getting-started.md).
 ## Usage
 
 ```ts
-import { test, expect } from 'xrplwright'; // Crossmark; walletTest('gemwallet' | 'xaman') for the others
+import { test, expect } from 'xrplwright'; // Crossmark; walletTest('gemwallet' | 'xaman' | 'ledger') for the others
 
 test.use({ fundWallet: true }); // fresh Testnet account with XRP from the faucet
 

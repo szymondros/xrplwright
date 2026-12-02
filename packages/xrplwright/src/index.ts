@@ -17,7 +17,9 @@ export { GemWallet } from './wallets/gemwallet/GemWallet.js';
 export type { GemWalletCommand, GemWalletRequest, GemWalletResponse } from './wallets/gemwallet/protocol.js';
 export { XamanWallet } from './wallets/xaman/XamanWallet.js';
 export type { XamanCommand, XamanRequest, XamanPayloadResult } from './wallets/xaman/protocol.js';
-export { walletFromSecret } from './wallets/secret.js';
+export { LedgerWallet } from './wallets/ledger/LedgerWallet.js';
+export type { LedgerCommand, LedgerModel, LedgerRequest } from './wallets/ledger/protocol.js';
+export { walletFromSecret, walletFromMnemonic, ledgerPath } from './wallets/secret.js';
 
 // Config helpers
 export { loadDotenv } from './env.js';
