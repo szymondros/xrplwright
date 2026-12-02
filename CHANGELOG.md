@@ -4,7 +4,7 @@ All notable changes to `xrplwright` and `create-xrplwright`. The project follows
 [semantic versioning](https://semver.org); while it is `0.x`, minor versions may
 change the API.
 
-## Unreleased (0.3.0)
+## 0.3.0 (2026-12-02)
 
 ### Added
 
