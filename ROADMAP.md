@@ -12,7 +12,7 @@ removed API keeps working for one minor version as `@deprecated`, and
 | --- | --- | --- | --- |
 | 0.1.0 | First release | Crossmark wallet, ledger helpers, CLI, `npm init xrplwright` | released |
 | 0.2.0 (2026-11-26) | Second wallet | Wallet registry (the `wallet` fixture's type follows `walletKind`), `wallet.account` (`wallet.wallet` deprecated), **GemWallet**, docs split into pages | released |
-| 0.3.0 | Xaman | Xaman for dapps using the browser `xumm` SDK (sign-in, payloads), by intercepting the Xaman API. Payloads created by a dapp's backend are out of scope. Removes the deprecated `wallet.wallet` | in progress |
+| 0.3.0 (2026-12-02) | Xaman | Xaman for dapps using the browser `xumm` SDK (sign-in, payloads), by intercepting the Xaman API. Payloads created by a dapp's backend are out of scope. Removes the deprecated `wallet.wallet` | released |
 | 0.4.0 | Ledger | Ledger hardware wallet through an emulated WebHID device speaking the XRP app's APDUs | planned |
 | 0.5.0 | WalletConnect | A real WalletConnect wallet client in Node answering the dapp's session | planned |
 | later | Ledger tooling | Local `rippled` in standalone mode (no faucet, fast, deterministic, immune to Testnet outages), helpers for tokens, AMM, NFTs, MPTs, escrow; `expect` matchers for transactions | ideas |
