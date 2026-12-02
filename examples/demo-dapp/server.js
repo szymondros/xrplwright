@@ -10,6 +10,7 @@ const files = {
   '/app.js': [new URL('./app/app.js', import.meta.url), 'text/javascript'],
   '/crossmark-sdk.js': [require.resolve('@crossmarkio/sdk/umd'), 'text/javascript'],
   '/gemwallet-api.js': [require.resolve('@gemwallet/api/umd/gemwallet-api.js'), 'text/javascript'],
+  '/xumm.js': [require.resolve('xumm/dist/browser.min.js'), 'text/javascript'],
 };
 
 createServer(async (req, res) => {

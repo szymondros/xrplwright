@@ -10,8 +10,9 @@ key and submits to a real network (XRPL Testnet by default).
 | --- | --- | --- |
 | Crossmark | `@crossmarkio/sdk` | [docs](docs/wallets/crossmark.md) |
 | GemWallet | `@gemwallet/api` | [docs](docs/wallets/gemwallet.md) |
+| Xaman | `xumm` (browser SDK) | [docs](docs/wallets/xaman.md) |
 
-Xaman, Ledger and WalletConnect are next: see the [roadmap](ROADMAP.md).
+Ledger and WalletConnect are next: see the [roadmap](ROADMAP.md).
 
 - **Real signatures**: login challenges and transactions verify like the real wallet's
 - **Real transactions**: autofilled, signed, submitted and awaited until validated
@@ -36,7 +37,7 @@ Details in [Getting started](docs/getting-started.md).
 ## Usage
 
 ```ts
-import { test, expect } from 'xrplwright'; // Crossmark; walletTest('gemwallet') for GemWallet
+import { test, expect } from 'xrplwright'; // Crossmark; walletTest('gemwallet' | 'xaman') for the others
 
 test.use({ fundWallet: true }); // fresh Testnet account with XRP from the faucet
 
@@ -94,7 +95,7 @@ npx xrplwright fund <secret>         # top up an account from the faucet
 
 - [Documentation](docs/README.md): getting started, writing tests, wallets,
   test accounts, API reference, CI, troubleshooting
-- [Example](examples/demo-dapp): a dapp offering Crossmark and GemWallet, and
+- [Example](examples/demo-dapp): a dapp offering Crossmark, GemWallet and Xaman, and
   its e2e suite (connect, challenge signature, rejections, payment on Testnet)
 - [Roadmap](ROADMAP.md) and [changelog](CHANGELOG.md)
 

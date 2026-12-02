@@ -9,6 +9,8 @@ const SDKS = {
   crossmark: () => readFileSync(require.resolve('@crossmarkio/sdk/umd'), 'utf8'),
   // Exposes `window.GemWalletApi`.
   gemwallet: () => readFileSync(require.resolve('@gemwallet/api/umd/gemwallet-api.js'), 'utf8'),
+  // Exposes `window.Xumm`.
+  xaman: () => readFileSync(require.resolve('xumm/dist/browser.min.js'), 'utf8'),
 };
 
 export const DAPP_URL = 'https://dapp.xrplwright.test/';

@@ -5,7 +5,7 @@ import { test as base, walletTest } from 'xrplwright';
 export class DemoDapp {
   constructor(readonly page: Page) {}
 
-  async connect(wallet: 'Crossmark' | 'GemWallet' = 'Crossmark') {
+  async connect(wallet: 'Crossmark' | 'GemWallet' | 'Xaman' = 'Crossmark') {
     await this.page.goto('/');
     await this.page.getByRole('button', { name: `Connect ${wallet}` }).click();
   }
@@ -33,5 +33,8 @@ export const test = base.extend<DappFixtures>({ dapp });
 
 /** The dapp with GemWallet: `wallet` is a `GemWallet`. */
 export const gemTest = walletTest('gemwallet').extend<DappFixtures>({ dapp });
+
+/** The dapp with Xaman: `wallet` is a `XamanWallet`. */
+export const xamanTest = walletTest('xaman').extend<DappFixtures>({ dapp });
 
 export { expect };

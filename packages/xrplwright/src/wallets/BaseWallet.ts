@@ -43,11 +43,6 @@ export abstract class BaseWallet<Req extends WalletRequest> implements WalletDri
 
   abstract install(page: Page): Promise<void>;
 
-  /** @deprecated Renamed to `account`; `wallet` will be removed in 0.3.0. */
-  get wallet(): Wallet {
-    return this.account;
-  }
-
   get address(): string {
     return this.account.classicAddress;
   }
